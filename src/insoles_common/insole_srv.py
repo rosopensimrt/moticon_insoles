@@ -61,6 +61,9 @@ class InsoleSrv:
         self.s2 = rospy.Service('~write_sto', Empty, self.save)
         self.s3 = rospy.Service('~set_name_and_path', SetFileNameSrv, self.setfilename)
         self.s4 = rospy.Service('~clear', Empty, self.clear)
+        # FlexBE (acquire_everything) clears every recording node via <node>/clear_loggers; without this alias the
+        # insole buffer was never cleared between trials (added 2026-12-02)
+        self.s6 = rospy.Service('~clear_loggers', Empty, self.clear)
         self.s5 = rospy.Service('~start_playback', Empty, self.startplayback)
 
         self.error_count = 0
